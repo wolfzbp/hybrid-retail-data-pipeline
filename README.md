@@ -1,5 +1,14 @@
 # Hybrid Retail Data Pipeline
 
+## 🚀 End-to-End Data Engineering Project
+
+This project demonstrates a production-style hybrid data pipeline combining:
+
+- Batch processing (historical data ingestion)
+- Real-time event streaming (Kafka)
+- SQL and NoSQL data storage
+- OLTP and OLAP architectures
+- 
 ## Overview
 This project implements a hybrid data engineering pipeline that integrates batch and near real-time data processing using SQL and NoSQL systems.
 
