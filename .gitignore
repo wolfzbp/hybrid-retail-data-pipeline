@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.env
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Data files (optional, puedes comentar si quieres versionarlos)
+data/data_lake/raw/batch/*.csv
+data/data_lake/raw/streaming/*.json
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Docker
+*.pid
+*.seed
+*.pid.lock
