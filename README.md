@@ -67,6 +67,18 @@ CSV → Python → PostgreSQL (OLTP → DWH → marts)
 Producer → Kafka → Consumer → MongoDB → PostgreSQL (analytics)
 
 ---
+## Data Generation
+
+Synthetic datasets are generated using Faker to simulate realistic customer, product, and transaction data.
+
+## Streaming Layer
+
+Real-time events are processed through Kafka:
+
+- Producer simulates user behavior
+- Consumer stores raw events in MongoDB Atlas
+- Events are transformed into PostgreSQL for analytics
+- Funnel KPIs are built in the data mart
 
 ## Status
 
