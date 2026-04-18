@@ -14,12 +14,17 @@ load_dotenv()
 def get_kafka_consumer():
     bootstrap_servers = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
     topic_name = os.getenv("KAFKA_TOPIC_CUSTOMER_EVENTS", "customer_events")
+    group_id = os.getenv("KAFKA_CONSUMER_GROUP_ID", "hybrid-retail-consumer-group")
+    auto_offset_reset = os.getenv("KAFKA_AUTO_OFFSET_RESET", "latest")
+    consumer_timeout_ms = int(os.getenv("KAFKA_CONSUMER_TIMEOUT_MS", "60000"))
 
     consumer = KafkaConsumer(
         topic_name,
         bootstrap_servers=bootstrap_servers,
-        auto_offset_reset="earliest",
+        group_id=group_id,
+        auto_offset_reset=auto_offset_reset,
         enable_auto_commit=True,
+        consumer_timeout_ms=consumer_timeout_ms,
         value_deserializer=lambda x: json.loads(x.decode("utf-8"))
     )
     return consumer
@@ -69,19 +74,20 @@ def main():
 
     print("Consumer started. Waiting for events...\n")
 
+    processed_count = 0
+
     for message in consumer:
         event = message.value
-
         print("Received event:", event)
 
-        # 1. Guardar en MongoDB (JSON completo)
         mongo_collection.insert_one(event)
 
-        # 2. Aplanar para PostgreSQL
         flat_event = flatten_event(event)
-
-        # 3. Insertar en staging
         insert_into_postgres(engine, flat_event)
+
+        processed_count += 1
+
+    print(f"\nConsumer finished. Total processed events: {processed_count}")
 
 
 if __name__ == "__main__":
